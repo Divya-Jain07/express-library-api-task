@@ -10,10 +10,10 @@ router.get("/",(req,res)=>
     if(author)
     {
         const filteredBooks= books.filter((b)=> b.author.toLowerCase().includes(author.toLowerCase()));
-        res.json(filteredBooks);
+        return res.json(filteredBooks);
     }
     else
-        res.json(books);
+        return res.json(books);
 })
 
 
@@ -24,13 +24,67 @@ router.get("/:id",(req,res)=>
 
     if(!book)
     {
-        res.status(404).json({message:"Book not found"});
+        return res.status(404).json({message:"Book not found"});
     }
     else{
-        res.json({Message: "Book found!", book});
+        return res.json({message: "Book found!", book});
     }
 })
 
+router.post("/", (req,res)=>
+{
+    const {title,author,year}= req.body;
 
+    const id= books.reduce((max,b)=> Math.max(max,b.id),0)+1;
+
+    const newBook=
+    {
+        id:id,
+        title,
+        author,
+        year
+    }
+
+    books.push(newBook);
+
+    return res.status(201).json({message: "Book added", newBook});
+})
+
+router.put("/:id", (req,res)=>{
+    const {title,author,year}= req.body;
+
+    const id= parseInt(req.params.id);
+
+    const book= books.find((b)=> b.id===id);
+
+    if(!book)
+    {
+        return res.status(404).json({message:"Book not found"});
+    }
+
+    book.title=title;
+    book.author=author;
+    book.year=year;
+
+    return res.json({message:"Book updated", book});
+})
+
+router.delete("/:id",(req,res)=>
+{
+    const id= parseInt(req.params.id);
+
+    const book= books.find((b)=> b.id===id);
+
+    if(!book)
+    {
+        return res.status(404).json({message:"Book not found"});
+    }
+    else{
+        const idx= books.findIndex((b)=>b.id===id);
+        books.splice(idx,1);
+    }
+
+    return res.json({message:"Book deleted", books});
+})
 
 export default router;
