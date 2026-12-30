@@ -1,7 +1,10 @@
 // Tasks 2, 3 and 4: write your code here
 import express from "express";
 import books from "../data/books.js"
+import validateBook from "../middleware/validateBook.js";
+import logger from "../middleware/logger.js";
 const router= express.Router();
+
 
 router.get("/",(req,res)=>
 {
@@ -31,7 +34,7 @@ router.get("/:id",(req,res)=>
     }
 })
 
-router.post("/", (req,res)=>
+router.post("/",validateBook, (req,res)=>
 {
     const {title,author,year}= req.body;
 
@@ -50,7 +53,7 @@ router.post("/", (req,res)=>
     return res.status(201).json({message: "Book added", newBook});
 })
 
-router.put("/:id", (req,res)=>{
+router.put("/:id",validateBook, (req,res)=>{
     const {title,author,year}= req.body;
 
     const id= parseInt(req.params.id);
