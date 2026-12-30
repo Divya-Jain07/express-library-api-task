@@ -1,5 +1,6 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
 import express from "express";
+import bookRoutes from "./routes/bookRoutes.js";
 
 
 const app= express();
@@ -10,6 +11,10 @@ app.get("/",(req,res)=>
 {
     res.send("Welcome to the Book Server!!!");
 })
+
+//book routes mounting
+app.use("/books", bookRoutes);
+
 
 app.listen(3000, ()=>
 {
