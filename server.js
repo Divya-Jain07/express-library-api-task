@@ -1,1 +1,17 @@
 // Tasks 1, 3, 4, 5 and 6: write your code here
+import express from "express";
+
+
+const app= express();
+
+app.use(express.json());
+
+app.get("/",(req,res)=>
+{
+    res.send("Welcome to the Book Server!!!");
+})
+
+app.listen(3000, ()=>
+{
+    console.log("Server listening on Port 3000")
+})
